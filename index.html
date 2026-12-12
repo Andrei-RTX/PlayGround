@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1b">
+  <title>Teruna — Frontier Protocol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Teruna home"><span class="brand-mark">T<span>+</span></span><span class="brand-name">TERUNA<span>FRONTIER PROTOCOL</span></span></a>
+      <div class="top-center"><span class="live-dot"></span> FIELD LINK ACTIVE <span class="top-separator">/</span> <span id="clock">DAY 01 · 08:40</span></div>
+      <button class="icon-button" id="soundButton" aria-label="Toggle sound" title="Toggle sound">♫</button>
+    </header>
+
+    <section class="game-layout">
+      <div class="main-column">
+        <section class="planet-card">
+          <div class="planet-heading">
+            <div><div class="eyebrow"><span class="planet-dot"></span> CURRENT EXPEDITION</div><h1 id="planetName">Teruna I</h1><p id="planetSubtitle">The Verdant Reach <span>·</span> temperate forest</p></div>
+            <button id="planetButton" class="planet-button"><span class="planet-icon">◎</span><span><b>PLANETARY MAP</b><small>1 DESTINATION IN RANGE</small></span><span class="chevron">↗</span></button>
+          </div>
+          <div class="scene-wrap">
+            <canvas id="world" width="1000" height="570" aria-label="Teruna wilderness. Click a resource node to gather it. Use WASD to move."></canvas>
+            <div class="scene-vignette"></div>
+            <div class="scene-label"><span class="coords">SECTOR 04 — NORTHWOOD</span><span class="weather"><span>☀</span> CLEAR <i>22°</i></span></div>
+            <div class="scene-hint" id="sceneHint"><kbd>W A S D</kbd> MOVE <span>·</span> CLICK A NODE TO GATHER</div>
+            <div class="action-chip" id="actionChip" hidden><span class="action-spinner"></span><span id="actionText">GATHERING</span><button id="stopGather" aria-label="Stop gathering">×</button></div>
+            <div class="scene-bottom"><span><b id="sectorName">NORTHWOOD GROVE</b><small>BIOME · EVERGREEN LOWLAND</small></span><span class="mini-map"><i></i><i></i><i class="here"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          </div>
+          <div class="scene-footer"><span><span class="footer-dot"></span> LOCAL ENVIRONMENT STABLE</span><span>EXPLORER 01 <b>·</b> TERRAIN SCAN COMPLETE</span></div>
+        </section>
+
+        <section class="bottom-grid">
+          <div class="panel objective-panel">
+            <div class="panel-heading"><div><span class="eyebrow">YOUR NEXT MILESTONE</span><h2>Reach the Red Expanse</h2></div><span class="lock-badge">LOCKED</span></div>
+            <p class="panel-copy">Stockpile the essentials to chart a course to Teruna II. A whole new frontier awaits.</p>
+            <div class="objective-resources" id="objectiveResources"></div>
+            <div class="objective-foot"><span>EXPEDITION READINESS</span><b id="readiness">0%</b></div><div class="progress-track"><i id="readinessBar"></i></div>
+            <button class="primary-button" id="unlockButton" disabled><span>⌁</span> GATHER TO UNLOCK <i>→</i></button>
+          </div>
+          <div class="panel field-notes">
+            <div class="panel-heading"><div><span class="eyebrow">FIELD GUIDE</span><h2>Make yourself at home</h2></div><span class="guide-icon">✳</span></div>
+            <div class="guide-row"><span class="guide-num">01</span><span><b>Gather the wild</b><small>Click a tree, copper seam, or coal deposit in the field.</small></span></div>
+            <div class="guide-row"><span class="guide-num">02</span><span><b>Build better tools</b><small>Crafting uses wood as a core material. Better tools last longer and gather faster.</small></span></div>
+            <div class="guide-row"><span class="guide-num">03</span><span><b>Go further</b><small>Reach 500,000 of each local resource to unlock a new world.</small></span></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel inventory-panel">
+          <div class="panel-heading"><div><span class="eyebrow">FIELD STORAGE</span><h2>Your resources</h2></div><span class="storage-count" id="storageCount">0 / ∞</span></div>
+          <div class="resource-list" id="resourceList"></div>
+          <div class="inventory-note"><span>↗</span> Resources are saved automatically on this device.</div>
+        </section>
+        <section class="panel tools-panel">
+          <div class="panel-heading"><div><span class="eyebrow">LOADOUT</span><h2>Field tools</h2></div><span class="tool-count">2 SLOTS</span></div>
+          <div id="toolList"></div>
+        </section>
+        <section class="panel crafting-panel">
+          <div class="panel-heading"><div><span class="eyebrow">WORKBENCH</span><h2>Craft a tool</h2></div><span class="bench-icon">⌘</span></div>
+          <p class="craft-intro">Wood is the heart of every build. Mix in stronger materials to make it count.</p>
+          <div id="recipeList"></div>
+        </section>
+        <div class="tip-card"><span class="tip-star">✦</span><span><b>FIELD TIP</b><small>Click any node to gather automatically. Your explorer will walk over first if it's far away.</small></span></div>
+      </aside>
+    </section>
+    <footer class="app-footer"><span>TERUNA FRONTIER PROTOCOL <b>·</b> BUILD 0.9.4</span><span>MADE FOR THE LONG WAY HOME <b>✳</b></span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="planetModal" hidden><section class="planet-modal"><button class="modal-close" id="closeModal">×</button><span class="eyebrow">STAR CHART</span><h2>Two worlds. One new beginning.</h2><p>Each planet has its own landscape, resources, and discoveries. Gather 500,000 of every resource on your current world to open a route.</p><div class="world-card current-world"><div class="world-orb orb-one"></div><span><b>TERUNA I</b><small>THE VERDANT REACH · CURRENT WORLD</small></span><i>IN ORBIT</i></div><div class="world-card locked-world"><div class="world-orb orb-two"></div><span><b>TERUNA II</b><small>THE RED EXPANSE · IRON, GOLD, DIAMOND</small></span><i id="modalWorldState">LOCKED</i></div></section></div>
+  <script src="game.js"></script>
+</body>
+</html>
